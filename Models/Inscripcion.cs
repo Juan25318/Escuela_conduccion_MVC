@@ -10,7 +10,7 @@ public class Inscripcion
     public const int EdadMinima = 16;
 
     [BindNever]
-    public int Id { get; set; }
+    public int Id { get; set; }                       // clave primaria
 
     [Required(ErrorMessage = "El nombre es obligatorio.")]
     [StringLength(80, MinimumLength = 3, ErrorMessage = "El nombre debe tener entre 3 y 80 caracteres.")]
@@ -19,10 +19,12 @@ public class Inscripcion
 
     [Required(ErrorMessage = "El correo es obligatorio.")]
     [EmailAddress(ErrorMessage = "Escribe un correo válido.")]
+    [StringLength(100, ErrorMessage = "El correo no puede superar 100 caracteres.")]
     [Display(Name = "Correo electrónico")]
     public string Correo { get; set; } = "";
 
     [Required(ErrorMessage = "El teléfono es obligatorio.")]
+    [StringLength(20, ErrorMessage = "El teléfono no puede superar 20 caracteres.")]
     [Display(Name = "Teléfono")]
     public string Telefono { get; set; } = "";
 
@@ -31,9 +33,10 @@ public class Inscripcion
     [Display(Name = "Edad")]
     public int? Edad { get; set; }
 
-    [Required(ErrorMessage = "Selecciona un curso.")]
+    // Clave foránea hacia Curso (lado "N" de la relación 1:N)
+    [Range(1, int.MaxValue, ErrorMessage = "Selecciona un curso.")]
     [Display(Name = "Curso")]
-    public string CursoId { get; set; } = "";
+    public int CursoId { get; set; }
 
     [Display(Name = "Clases prácticas adicionales")]
     public bool ClasesExtra { get; set; }
@@ -44,10 +47,10 @@ public class Inscripcion
     [BindNever]
     public DateTime FechaRegistro { get; set; }
 
+    // La inscripción pertenece a un curso
     [BindNever]
     public Curso? Curso { get; set; }
-
-    // Calcula el total segun el curso
+    
     public decimal CalcularTotal()
     {
         if (Curso == null)

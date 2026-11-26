@@ -1,24 +1,24 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MVC_Seguimiento3.Data;
 using MVC_Seguimiento3.Models;
-using MVC_Seguimiento3.Services;
 
 namespace MVC_Seguimiento3.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly EscuelaService _escuela;
+    private readonly EscuelaDbContext _db;
 
-   
-    public HomeController(EscuelaService escuela)
+    public HomeController(EscuelaDbContext db)
     {
-        _escuela = escuela;
+        _db = db;
     }
 
-   
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View(_escuela.Cursos);
+        var cursos = await _db.Cursos.OrderBy(c => c.Id).ToListAsync();
+        return View(cursos);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

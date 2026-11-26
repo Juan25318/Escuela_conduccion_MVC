@@ -1,13 +1,14 @@
-using MVC_Seguimiento3.Services;
+using Microsoft.EntityFrameworkCore;
+using MVC_Seguimiento3.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Habilita controladores y vistas Razor MVC
 builder.Services.AddControllersWithViews();
 
-// Servicio en memoria
-builder.Services.AddSingleton<EscuelaService>();
-
+// Conexión a SQL Server: la cadena se lee de appsettings.json
+builder.Services.AddDbContext<EscuelaDbContext>(opciones =>
+    opciones.UseSqlServer(builder.Configuration.GetConnectionString("EscuelaDb")));
 
 var puerto = Environment.GetEnvironmentVariable("PORT");
 if (!string.IsNullOrEmpty(puerto))
@@ -26,7 +27,6 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
 
 app.MapControllerRoute(
     name: "default",
