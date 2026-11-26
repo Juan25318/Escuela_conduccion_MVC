@@ -22,7 +22,7 @@ function formatearDinero(valor) {
 function actualizarResumen() {
     const opcion = selectCurso.options[selectCurso.selectedIndex];
 
-    if (!opcion || opcion.value === "") {
+    if (!opcion || opcion.value === "0") {
         resumenCosto.innerHTML = `<p class="mb-0">Selecciona un curso para calcular el valor.</p>`;
         return;
     }

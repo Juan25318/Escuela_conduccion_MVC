@@ -58,6 +58,7 @@
                         <td>@insc.Curso?.Nombre</td>
                         <td>@insc.FechaRegistro.ToString("dd/MM/yyyy")</td>
                         <td>@Formato.Dinero(insc.CalcularTotal())</td>
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@insc.Id">Editar</a>
                         <td>
                             <!-- Formulario POST para eliminar -->
                             <form asp-action="Delete" method="post" class="d-inline"

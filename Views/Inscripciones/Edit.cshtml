@@ -1,0 +1,15 @@
+@model Inscripcion
+@{
+    ViewData["Title"] = "Editar inscripción";
+}
+
+<main class="container py-5">
+    <h1 class="text-center mb-2">Editar inscripción</h1>
+    <p class="text-center mb-4">Modifica los datos y guarda los cambios:</p>
+
+    <partial name="_FormInscripcion" model="Model" />
+</main>
+
+@section Scripts {
+    <script src="~/js/inscripcion.js" asp-append-version="true"></script>
+}
