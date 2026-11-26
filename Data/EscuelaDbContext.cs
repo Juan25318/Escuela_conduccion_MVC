@@ -15,7 +15,7 @@ public class EscuelaDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Relación 1:N: un Curso tiene muchas Inscripciones
+        // Un Curso tiene muchas Inscripciones
         modelBuilder.Entity<Inscripcion>()
             .HasOne(i => i.Curso)
             .WithMany(c => c.Inscripciones)
@@ -25,6 +25,11 @@ public class EscuelaDbContext : DbContext
         modelBuilder.Entity<Inscripcion>()
             .Property(i => i.Edad)
             .IsRequired();
+            
+        //Una persona no puede inscribirse dos veces en el mismo curso
+        modelBuilder.Entity<Inscripcion>()
+            .HasIndex(i => new { i.Correo, i.CursoId })
+            .IsUnique();
 
         modelBuilder.Entity<Curso>()
             .Property(c => c.Precio)

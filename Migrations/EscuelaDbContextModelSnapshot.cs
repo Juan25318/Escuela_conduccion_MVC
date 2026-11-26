@@ -148,6 +148,9 @@ namespace MVC_Seguimiento3.Migrations
 
                     b.HasIndex("CursoId");
 
+                    b.HasIndex("Correo", "CursoId")
+                        .IsUnique();
+
                     b.ToTable("Inscripciones");
                 });
 
